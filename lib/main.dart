@@ -1,11 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(
-  const MaterialApp(
-    debugShowCheckedModeBanner: false,
-    home: StudyPlanner(),
-  ),
-);
+import 'database_helper.dart' as db;
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await db.initDatabase();
+  runApp(
+    const MaterialApp(debugShowCheckedModeBanner: false, home: StudyPlanner()),
+  );
+}
 
 class StudyPlanner extends StatefulWidget {
   const StudyPlanner({super.key});
@@ -16,11 +19,18 @@ class StudyPlanner extends StatefulWidget {
 
 class _StudyPlannerState extends State<StudyPlanner> {
   // LOGIC - Data
-  List<Map<String, dynamic>> goals = [
-    {'subject': 'Mobile App Development', 'hours': 3, 'done': false},
-    {'subject': 'Cloud Computing', 'hours': 2, 'done': false},
-    {'subject': 'Mobile Communication', 'hours': 2, 'done': false},
-  ];
+  List<Map<String, dynamic>> goals = [];
+
+  @override
+  void initState() {
+    super.initState();
+    loadGoals();
+  }
+
+  Future<void> loadGoals() async {
+    final saved = await db.getGoals();
+    setState(() => goals = saved);
+  }
 
   // LOGIC - Statistics
   int get totalHours => goals.fold(0, (sum, g) => sum + (g['hours'] as int));
@@ -28,11 +38,14 @@ class _StudyPlannerState extends State<StudyPlanner> {
   int get remaining => goals.length - completed;
 
   // LOGIC - Functions
-  void toggleGoal(int i, bool? value) {
-    setState(() => goals[i]['done'] = value ?? false);
+  Future<void> toggleGoal(int i, bool? value) async {
+    final newValue = value ?? false;
+    await db.updateGoal(goals[i]['id'], newValue);
+    setState(() => goals[i]['done'] = newValue);
   }
 
-  void deleteGoal(int i) {
+  Future<void> deleteGoal(int i) async {
+    await db.deleteGoal(goals[i]['id']);
     setState(() => goals.removeAt(i));
   }
 
@@ -42,6 +55,8 @@ class _StudyPlannerState extends State<StudyPlanner> {
       MaterialPageRoute(builder: (context) => const AddGoalScreen()),
     );
     if (newGoal != null) {
+      final id = await db.insertGoal(newGoal);
+      newGoal['id'] = id;
       setState(() => goals.add(newGoal));
     }
   }
@@ -116,12 +131,7 @@ class SummaryCard extends StatelessWidget {
       child: Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Column(
-            children: [
-              Text('$value'),
-              Text(title),
-            ],
-          ),
+          child: Column(children: [Text('$value'), Text(title)]),
         ),
       ),
     );
@@ -151,11 +161,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
       return;
     }
 
-    Navigator.pop(context, {
-      'subject': subject,
-      'hours': hours,
-      'done': false,
-    });
+    Navigator.pop(context, {'subject': subject, 'hours': hours, 'done': false});
   }
 
   @override
@@ -194,10 +200,7 @@ class _AddGoalScreenState extends State<AddGoalScreen> {
               ),
             const SizedBox(height: 16),
             // CONNECTION
-            ElevatedButton(
-              onPressed: saveGoal,
-              child: const Text('Save'),
-            ),
+            ElevatedButton(onPressed: saveGoal, child: const Text('Save')),
           ],
         ),
       ),
