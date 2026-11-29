@@ -16,7 +16,7 @@
 - [x] **Phase 2: Working List** — Interactive list allowing users to add, mark as done, and delete study goals.
 - [x] **Phase 3: Statistics & Cards** — Live summary cards (Total hours, Completed, Remaining) using a reusable widget and an empty-state message.
 - - [x] **Phase 4: Second Screen** — Add Goal screen with text inputs, validation, and navigation returning new goals.
-- [ ] **Phase 5: Database Persistence**
+- [x] **Phase 5: Database Persistence** — Local SQLite database using `sqflite` to save, load, update, and delete study goals so data persists across app restarts.
 
 ## Screenshots
 
@@ -36,3 +36,6 @@
 ![Add Goal Screen](screenshots/phase4_add_screen.png)
 ![Validation Error](screenshots/phase4_validation.png)
 ![Goal Added](screenshots/phase4_added.png)
+
+<img src="screenshots/phase5_goals_saved.png" width="250" />
+<img src="screenshots/phase5_after_restart.png" width="250" />
