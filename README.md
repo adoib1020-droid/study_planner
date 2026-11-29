@@ -37,5 +37,6 @@
 ![Validation Error](screenshots/phase4_validation.png)
 ![Goal Added](screenshots/phase4_added.png)
 
-<img src="screenshots/phase5_goals_saved.jpng" width="250" />
-<img src="screenshots/phase5_after_restart.jpng" width="250" />
+### Phase 5 – SQLite Persistence
+![Saved Goals](screenshots/phase5_goals_saved.jpng)
+![After Restart](screenshots/phase5_after_restart.jpng)
