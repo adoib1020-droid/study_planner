@@ -38,5 +38,5 @@
 ![Goal Added](screenshots/phase4_added.png)
 
 ### Phase 5 – SQLite Persistence
-![Saved Goals](screenshots/phase5_goals_saved.jpng)
-![After Restart](screenshots/phase5_after_restart.jpng)
+![Saved Goals](screenshots/phase5_goals_saved.jpeg)
+![After Restart](screenshots/phase5_after_restart.jpeg)
